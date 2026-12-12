@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pongo AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Pongo AI 🐾</h1>
+
+  <div id="avatar-container">
+    <svg id="avatar" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <!-- Face -->
+      <circle cx="80" cy="80" r="72" fill="#fff" stroke="#222" stroke-width="5"/>
+
+      <!-- Olho esquerdo (grupo para animação) -->
+      <g id="eye-left">
+        <!-- aberto: círculo -->
+        <circle id="eye-left-open" cx="54" cy="72" r="10" fill="#222" opacity="1"/>
+        <!-- fechado: arco (piscada) -->
+        <path id="eye-left-closed" d="M44,72 Q54,62 64,72" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <!-- expressão: arco suave (relaxado/falando) -->
+        <path id="eye-left-relax" d="M44,76 Q54,66 64,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <!-- expressão: traço reto (pensando) -->
+        <line id="eye-left-think" x1="44" y1="72" x2="64" y2="72" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <!-- expressão: arco invertido (feliz) -->
+        <path id="eye-left-happy" d="M44,76 Q54,86 64,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+      </g>
+
+      <!-- Olho direito -->
+      <g id="eye-right">
+        <circle id="eye-right-open" cx="106" cy="72" r="10" fill="#222" opacity="1"/>
+        <path id="eye-right-closed" d="M96,72 Q106,62 116,72" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <path id="eye-right-relax" d="M96,76 Q106,66 116,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <line id="eye-right-think" x1="96" y1="72" x2="116" y2="72" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <path id="eye-right-happy" d="M96,76 Q106,86 116,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+      </g>
+
+      <!-- Boca -->
+      <g id="mouth-group">
+        <!-- Contorno oval da boca -->
+        <ellipse id="mouth-outer" cx="80" cy="112" rx="18" ry="10" fill="#222"/>
+        <!-- Detalhe interno (língua/dentes) -->
+        <ellipse id="mouth-inner" cx="80" cy="116" rx="12" ry="5" fill="#f5a0a0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="status-bar">Olá! Como posso ajudar?</div>
+
+  <div id="chat-box"></div>
+
+  <div id="input-row">
+    <input id="user-input" type="text" placeholder="Digite sua mensagem..." autocomplete="off" />
+    <button id="mic-btn" title="Falar">🎤</button>
+    <button id="send-btn">Enviar</button>
+    <button id="stop-btn" title="Parar fala">⏹</button>
+  </div>
+
+  <details id="settings">
+    <summary>Configurações</summary>
+
+    <div class="setting-row">
+      <label>Voz</label>
+      <select id="voice-select"></select>
+    </div>
+    <div class="setting-row">
+      <label>Velocidade</label>
+      <input type="range" id="rate-range" min="0.5" max="2" step="0.1" value="1" />
+      <span id="rate-val">1.0</span>
+    </div>
+    <div class="setting-row">
+      <label>Tom</label>
+      <input type="range" id="pitch-range" min="0.5" max="2" step="0.1" value="1" />
+      <span id="pitch-val">1.0</span>
+    </div>
+    <div class="setting-row">
+      <label>Provedor IA</label>
+      <select id="provider-select">
+        <option value="gemini">Google Gemini</option>
+        <option value="groq">Groq</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>Chave API</label>
+      <input type="password" id="api-key-input" placeholder="Cole sua chave aqui" />
+    </div>
+    <div class="setting-row">
+      <label>Backend URL</label>
+      <input type="text" id="backend-url-input" placeholder="https://seu-tunnel.trycloudflare.com" />
+    </div>
+    <div class="setting-row">
+      <label>Token Backend</label>
+      <input type="password" id="backend-token-input" placeholder="seu-token-secreto" />
+    </div>
+    <button id="save-settings-btn">Salvar</button>
+  </details>
+
+  <script src="app.js"></script>
+</body>
+</html>
