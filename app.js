@@ -278,7 +278,7 @@ async function callGroq(key) {
   const res  = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-    body: JSON.stringify({ model: 'llama3-8b-8192', messages: msgs }),
+    body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: msgs }),
   });
   const data = await res.json();
 
