@@ -229,13 +229,32 @@ let conversationHistory = [];
 
 async function callAI(userText) {
   cfg = loadCfg();
+  const provider = cfg.provider || 'ollama';
   const key      = cfg.apiKey || '';
-  const provider = cfg.provider || 'groq';
-  if (!key) throw new Error('Configure sua chave de API nas configurações.');
   conversationHistory.push({ role: 'user', content: userText });
-  if (provider === 'gemini') return callGemini(key);
-  if (provider === 'groq')   return callGroq(key);
+  if (provider === 'ollama')  return callOllama(userText);
+  if (provider === 'gemini')  return callGemini(key);
+  if (provider === 'groq')    return callGroq(key);
   throw new Error('Provedor desconhecido.');
+}
+
+async function callOllama(userText) {
+  cfg = loadCfg();
+  const url   = cfg.backendUrl?.trim();
+  const token = cfg.backendToken?.trim();
+  if (!url || !token) throw new Error('Configure o Backend URL e Token nas configurações.');
+
+  const history = conversationHistory.slice(0, -1); // sem a última (já enviamos em message)
+  const res  = await fetch(`${url}/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Token': token },
+    body: JSON.stringify({ message: userText, history }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Erro Ollama');
+  const reply = data.reply;
+  conversationHistory.push({ role: 'assistant', content: reply });
+  return reply;
 }
 
 async function callGemini(key) {
