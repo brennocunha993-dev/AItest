@@ -7,54 +7,74 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Pongo AI 🐾</h1>
+
+  <!-- Fundo matrix -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <h1>⬡ Pongo AI ⬡</h1>
 
   <div id="avatar-container">
-    <svg id="avatar" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-      <!-- Face -->
-      <circle cx="80" cy="80" r="72" fill="#fff" stroke="#222" stroke-width="5"/>
+    <svg id="avatar" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+      <!-- Corpo/cabeça arredondada fofa -->
+      <ellipse cx="85" cy="92" rx="62" ry="66" fill="#0a0a1a" stroke="#00cfff" stroke-width="2.5"/>
 
-      <!-- Olho esquerdo (grupo para animação) -->
+      <!-- Orelhinhas fofas -->
+      <ellipse cx="38" cy="42" rx="16" ry="20" fill="#0a0a1a" stroke="#00cfff" stroke-width="2"/>
+      <ellipse cx="38" cy="42" rx="9" ry="12" fill="#0033aa44"/>
+      <ellipse cx="132" cy="42" rx="16" ry="20" fill="#0a0a1a" stroke="#00cfff" stroke-width="2"/>
+      <ellipse cx="132" cy="42" rx="9" ry="12" fill="#0033aa44"/>
+
+      <!-- Brilho no topo da cabeça -->
+      <ellipse cx="72" cy="42" rx="18" ry="7" fill="#00cfff11"/>
+
+      <!-- Olho esquerdo -->
       <g id="eye-left">
-        <!-- aberto: círculo -->
-        <circle id="eye-left-open" cx="54" cy="72" r="10" fill="#222" opacity="1"/>
-        <!-- fechado: arco (piscada) -->
-        <path id="eye-left-closed" d="M44,72 Q54,62 64,72" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <!-- expressão: arco suave (relaxado/falando) -->
-        <path id="eye-left-relax" d="M44,76 Q54,66 64,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <!-- expressão: traço reto (pensando) -->
-        <line id="eye-left-think" x1="44" y1="72" x2="64" y2="72" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <!-- expressão: arco invertido (feliz) -->
-        <path id="eye-left-happy" d="M44,76 Q54,86 64,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <circle id="eye-left-open"   cx="65" cy="85" r="11" fill="#00cfff" opacity="1"/>
+        <circle cx="65" cy="85" r="6" fill="#001833" opacity="1" id="eye-left-pupil"/>
+        <circle cx="68" cy="82" r="2.5" fill="#fff" opacity="0.9"/>
+        <path  id="eye-left-closed" d="M54,85 Q65,75 76,85" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path  id="eye-left-relax"  d="M54,89 Q65,79 76,89" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <line  id="eye-left-think"  x1="54" y1="85" x2="76" y2="85" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path  id="eye-left-happy"  d="M54,83 Q65,95 76,83" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
       </g>
 
       <!-- Olho direito -->
       <g id="eye-right">
-        <circle id="eye-right-open" cx="106" cy="72" r="10" fill="#222" opacity="1"/>
-        <path id="eye-right-closed" d="M96,72 Q106,62 116,72" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <path id="eye-right-relax" d="M96,76 Q106,66 116,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <line id="eye-right-think" x1="96" y1="72" x2="116" y2="72" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
-        <path id="eye-right-happy" d="M96,76 Q106,86 116,76" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <circle id="eye-right-open"   cx="105" cy="85" r="11" fill="#00cfff" opacity="1"/>
+        <circle cx="105" cy="85" r="6" fill="#001833" opacity="1" id="eye-right-pupil"/>
+        <circle cx="108" cy="82" r="2.5" fill="#fff" opacity="0.9"/>
+        <path  id="eye-right-closed" d="M94,85 Q105,75 116,85" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path  id="eye-right-relax"  d="M94,89 Q105,79 116,89" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <line  id="eye-right-think"  x1="94" y1="85" x2="116" y2="85" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path  id="eye-right-happy"  d="M94,83 Q105,95 116,83" fill="none" stroke="#00cfff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
       </g>
+
+      <!-- Narizinho -->
+      <ellipse cx="85" cy="100" rx="5" ry="3.5" fill="#00cfff66"/>
 
       <!-- Boca -->
       <g id="mouth-group">
-        <!-- Contorno oval da boca -->
-        <ellipse id="mouth-outer" cx="80" cy="112" rx="18" ry="10" fill="#222"/>
-        <!-- Detalhe interno (língua/dentes) -->
-        <ellipse id="mouth-inner" cx="80" cy="116" rx="12" ry="5" fill="#f5a0a0"/>
+        <ellipse id="mouth-outer" cx="85" cy="116" rx="16" ry="9" fill="#00cfff"/>
+        <ellipse id="mouth-inner" cx="85" cy="120" rx="10" ry="5" fill="#003366"/>
       </g>
+
+      <!-- Bochechinhas fofas -->
+      <ellipse cx="50" cy="108" rx="12" ry="7" fill="#0066ff22"/>
+      <ellipse cx="120" cy="108" rx="12" ry="7" fill="#0066ff22"/>
+
+      <!-- Brilho corpo -->
+      <ellipse cx="85" cy="92" rx="62" ry="66" fill="none" stroke="#00cfff22" stroke-width="8"/>
     </svg>
   </div>
 
-  <div id="status-bar">Olá! Como posso ajudar?</div>
+  <div id="status-bar">[ sistema online ]</div>
 
   <div id="chat-box"></div>
 
   <div id="input-row">
     <input id="user-input" type="text" placeholder="Digite sua mensagem..." autocomplete="off" />
     <button id="mic-btn" title="Falar">🎤</button>
-    <button id="send-btn">Enviar</button>
+    <button id="send-btn">ENVIAR</button>
     <button id="stop-btn" title="Parar fala">⏹</button>
   </div>
 
@@ -91,10 +111,10 @@
       <input type="text" id="backend-url-input" placeholder="https://seu-tunnel.trycloudflare.com" />
     </div>
     <div class="setting-row">
-      <label>Token Backend</label>
+      <label>Token</label>
       <input type="password" id="backend-token-input" placeholder="seu-token-secreto" />
     </div>
-    <button id="save-settings-btn">Salvar</button>
+    <button id="save-settings-btn">SALVAR</button>
   </details>
 
   <script src="app.js"></script>
